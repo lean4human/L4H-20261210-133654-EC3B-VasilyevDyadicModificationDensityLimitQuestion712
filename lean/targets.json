@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133654-EC3B-VasilyevDyadicModificationDensityLimitQuestion712",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the minimum modification density $\\delta_k$ tend to zero as $k\\to\\infty$?",
+          "title": "Vasilyev’s Question 7.12 on the minimum modification density tending to zero",
+          "value": "Uniform descent controls every cycle in the residue graph and gives a single iterate that sends every sufficiently large starting value below itself. The limit question asks whether such control can be obtained by changing an arbitrarily small proportion of Collatz step directions."
+        },
+        "zh": {
+          "statement": "最小修改密度 $\\delta_k$ 是否在 $k\\to\\infty$ 时趋于零？",
+          "title": "使 Collatz 映射一致下降的最小周期修改密度是否趋于零（瓦西里耶夫问题 7.12）",
+          "value": "一致下降约束剩余类图中的每条周期，并给出统一的迭代步数，使每个充分大的起点在该步数后小于自身。本题考察能否仅改变任意小比例的 Collatz 步进方向，就获得这种控制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleg Vasilyev"
+        ],
+        "locator": "§7, first sentence of Question 7.12, printed and PDF p. 33. “Does $\\delta_k\\to 0$ (Table 6.2)?”",
+        "path": "README.md",
+        "prior_credit": "Vasilyev posed the limit question. Theorem 6.4 and Table 6.1 certify uniform descent and convergence to (1, 2) for the modification at residues 9 and 15 modulo 16. Table 6.2 and Appendix A give exact minima for k from 2 through 7 and upper and lower bounds for k from 8 through 10.",
+        "revision": "b5b8fc2e4f91565400c9201989fdf065fd70efe1",
+        "sha256": "783c2d2d15aa724cce96b67daf279adf7d1f8c42a64f84aa9f701c611d828be1"
+      },
+      "state": "preparing",
+      "target_digest": "db068d4cd0922b8b39726e9f25323da20cf9ef15aba8858c4a47f250b43ff877"
+    }
+  }
 }
