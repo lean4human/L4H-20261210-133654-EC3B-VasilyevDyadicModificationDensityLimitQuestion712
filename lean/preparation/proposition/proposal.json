@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P=\\{1,2,3,\\ldots\\}$. For each integer $k\\ge1$, put $M=2^k$. Each subset $A\\subseteq\\mathbb{Z}/M\\mathbb{Z}$ specifies the up steps on the periodic set $S_A=\\{x\\in P\\mid x\\bmod M\\in A\\}$.",
+      "id": "positive_dyadic_domain",
+      "lean_fragment": "def VasilyevQuestion712.modulus (k : ℕ) : ℕ := 2 ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U(x)=\\left\\lceil\\frac{3x}{2}\\right\\rceil,\\qquad\nD(x)=\\left\\lceil\\frac{x}{2}\\right\\rceil,\\qquad\nT_{S_A}(x)=\n\\begin{cases}\nU(x) & x\\in S_A,\\\\\nD(x) & x\\notin S_A.\n\\end{cases}",
+      "id": "ceiling_steps",
+      "lean_fragment": "  let x := VasilyevQuestion712.positiveRepresentative k r\n  (if r ∈ upResidues then (3 * x + 1) / 2 else (x + 1) / 2) %\n    VasilyevQuestion712.modulus k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each residue $r$, choose its representative $\\widehat r\\in[1,M]$.",
+      "id": "positive_representative",
+      "lean_fragment": "def VasilyevQuestion712.positiveRepresentative (k : ℕ)\n    (r : Fin (VasilyevQuestion712.modulus k)) : ℕ :=\n  if r.val = 0 then VasilyevQuestion712.modulus k else r.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The residue graph $R_k(S_A)$ has vertex set $\\mathbb{Z}/M\\mathbb{Z}$ and two edges at each $r$ as follows.\n$$\ng_A(r)=T_{S_A}(\\widehat r)\\bmod M,\\qquad\nr\\longrightarrow g_A(r),\\quad\nr\\longrightarrow (g_A(r)+M/2)\\bmod M.",
+      "id": "two_residue_edges",
+      "lean_fragment": "def VasilyevQuestion712.residueEdge (k : ℕ)\n    (upResidues : Finset (Fin (VasilyevQuestion712.modulus k)))\n    (r s : Fin (VasilyevQuestion712.modulus k)) : Prop :=\n  let m := VasilyevQuestion712.modulus k\n  let g := VasilyevQuestion712.baseSuccessor k upResidues r\n  s.val = g ∨ s.val = (g + m / 2) % m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{U}_k$ be the family of all $A$ for which $S_A$ is uniformly descending. This means that every simple directed cycle $r_0\\to r_1\\to\\cdots\\to r_\\ell=r_0$ of positive length $\\ell$ satisfies\n$$\na=\\#\\{i\\mid 0\\le i<\\ell,\\ r_i\\in A\\},\\qquad 3^a<2^\\ell.",
+      "id": "strict_uniform_descent",
+      "lean_fragment": "def VasilyevQuestion712.uniformlyDescending (k : ℕ)\n    (upResidues : Finset (Fin (VasilyevQuestion712.modulus k))) : Prop :=\n  ∀ (length : ℕ) (vertex : ℕ → Fin (VasilyevQuestion712.modulus k)),\n    0 < length → vertex length = vertex 0 →\n    (∀ i j : ℕ, i < length → j < length → vertex i = vertex j → i = j) →\n    (∀ i : ℕ, i < length →\n      VasilyevQuestion712.residueEdge k upResidues (vertex i) (vertex (i + 1))) →\n    let upCount := ((Finset.range length).filter fun i => vertex i ∈ upResidues).card\n    (3 : ℕ) ^ upCount < (2 : ℕ) ^ length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $O=\\{1,3,5,\\ldots\\}$ and let $O_M$ be the odd residues modulo $M$. Write $\\triangle$ for symmetric difference. Both removing an odd residue and adding an even residue count as one change. Since each residue class contributes density $1/M$, the natural density and its minimum are\n$$\n\\operatorname{dens}(S_A\\triangle O)\n =\\lim_{N\\to\\infty}\\frac{\\#((S_A\\triangle O)\\cap[1,N])}{N}\n =\\frac{\\#(A\\triangle O_M)}{2^k},",
+      "id": "symmetric_difference_density",
+      "lean_fragment": "def VasilyevQuestion712.modificationCount (k : ℕ)\n    (upResidues : Finset (Fin (VasilyevQuestion712.modulus k))) : ℕ :=\n  ((Finset.univ : Finset (Fin (VasilyevQuestion712.modulus k))).filter fun r =>\n    (r ∈ upResidues ∧ r.val % 2 ≠ 1) ∨ (r ∉ upResidues ∧ r.val % 2 = 1)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\delta_k=\\min_{A\\in\\mathcal{U}_k}\\frac{\\#(A\\triangle O_M)}{2^k}.\n$$\nThe family $\\mathcal{U}_k$ contains the empty set, whose cycles have only down steps, so the minimum is attained.",
+      "id": "attained_minimum",
+      "lean_fragment": "noncomputable def VasilyevQuestion712.minimumModificationCount (k : ℕ) : ℕ :=\n  sInf { count : ℕ |\n    ∃ upResidues : Finset (Fin (VasilyevQuestion712.modulus k)),\n      VasilyevQuestion712.uniformlyDescending k upResidues ∧\n        count = VasilyevQuestion712.modificationCount k upResidues }\n\n/-- The minimum count normalized by the total number of residue classes. -/\nnoncomputable def VasilyevQuestion712.minimumModificationDensity (k : ℕ) : ℝ :=\n  (VasilyevQuestion712.minimumModificationCount k : ℝ) /\n    (VasilyevQuestion712.modulus k : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the minimum modification density $\\delta_k$ tend to zero as $k\\to\\infty$?",
+      "id": "limit_to_zero",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.Tendsto (fun n : ℕ => VasilyevQuestion712.minimumModificationDensity (n + 1))\n    Filter.atTop (𝓝 (0 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b5b8fc2e4f91565400c9201989fdf065fd70efe1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean representation uses a finite set of up residues, a strict condition on every simple directed cycle, and the minimum symmetric-difference count normalized in the real numbers. The target expresses the limit for all positive dyadic exponents.",
+      "credit": "Oleg Vasilyev posed Question 7.12 in arXiv:2611.20344v2 on 18 November 2026. His Table 6.2 and Appendix A report exact minima and bounds at specific dyadic moduli.",
+      "motivation": "A dyadic modification of the Collatz step rule can make every directed residue cycle contract. The first part of Question 7.12 asks whether that control can be achieved with arbitrarily small natural density of changed steps.",
+      "statement": "Does the minimum modification density $\\delta_k$ tend to zero as $k\\to\\infty$?",
+      "title": "Vasilyev’s Question 7.12 on the minimum modification density tending to zero"
+    },
+    "zh": {
+      "contribution": "Lean 用有限剩余类集合指定上升步，对每个简单有向周期施加严格不等式，将最小对称差计数归一化为实数密度，并陈述沿全体正指数趋于零的极限。",
+      "credit": "Oleg Vasilyev 在 2026 年 11 月 18 日发布的 arXiv:2611.20344v2 中提出第 7.12 问。其表 6.2 和附录 A 给出若干模数的精确最小值与界。",
+      "motivation": "修改模二的幂周期的 Collatz 步进规则，可以使剩余类图的每个有向周期收缩。第 7.12 问首句考察能否以任意小的改动自然密度获得这种控制。",
+      "statement": "最小修改密度 $\\delta_k$ 是否在 $k\\to\\infty$ 时趋于零？",
+      "title": "使 Collatz 映射一致下降的最小周期修改密度是否趋于零（瓦西里耶夫问题 7.12）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133654-EC3B-VasilyevDyadicModificationDensityLimitQuestion712",
+  "review_scope": {
+    "boundary_cases": "The first admitted exponent is one. The zero residue is represented by the modulus, cycles of length one are tested, and only the terminal repetition of the starting vertex is excluded from the count.",
+    "correspondence": {
+      "conclusion": "The real minimum modification density tends to zero as the positive exponent goes to infinity. The sequence in wishpool_target_prop uses n + 1, which enumerates exactly those exponents in order.",
+      "correspondence": "Fin (2 ^ k) indexes the residue classes. The filtered count records precisely membership disagreement with the odd classes. Each such class has natural density 1/2^k, so the real quotient of the minimum count equals the source minimum for the same fixed modulus.",
+      "definitions": "Definition 1.1 supplies the ceiling steps. Definition 5.3 fixes positive representatives and two successors modulo 2^k. Definition 5.10 gives the strict test on every cycle. The paragraph beginning “For every k” on p. 30 defines δₖ by minimum symmetric-difference density.",
+      "hypotheses": "The exponent is a positive integer. The modified set is an arbitrary union of residue classes of the given dyadic modulus, and its residue graph must satisfy uniform descent. Both odd-class removals and even-class additions are permitted.",
+      "reviewer": "site-review-7-ILCjBcLDyUb2ltVp2EKrq1yb89exoAxSJjIyhDugI",
+      "scope": "The target covers the periodic optimization limit in the first sentence of Question 7.12. The next sentence asks separately about a density-zero modification yielding convergence to (1, 2) and about a density-zero modification yielding boundedness. The equality with the removal-only minimum is a separate question on p. 30.",
+      "source_statement": "Vasilyev, arXiv:2611.20344v2, §7, printed and PDF p. 33, asks “Does δₖ → 0 (Table 6.2)?” as the first sentence of Question 7.12."
+    },
+    "dependencies": "The source correspondence uses Definitions 1.1, 5.3 and 5.10, and the minimum definition on p. 30. The target defines its residue graph and feasibility directly and imports Mathlib for finite sets, real arithmetic and filter convergence.",
+    "domains": "The step maps act on positive integers. The representatives are 1 through 2^k inclusive, the residue set is Fin (2 ^ k), the cycle lengths and counts are natural numbers, and the densities and their limit are real numbers.",
+    "nonvacuity": "At every admitted exponent the empty up-residue set is feasible, since each cycle then has zero up visits and positive length. Consequently the set of feasible counts has an attained natural-number minimum.",
+    "preparer": "site-publication-b5b8fc2e4f91565400c9201989fdf065fd70efe1",
+    "reviewer": "site-review-7-ILCjBcLDyUb2ltVp2EKrq1yb89exoAxSJjIyhDugI",
+    "source_sha256": "783c2d2d15aa724cce96b67daf279adf7d1f8c42a64f84aa9f701c611d828be1",
+    "target_digest": "db068d4cd0922b8b39726e9f25323da20cf9ef15aba8858c4a47f250b43ff877"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§7, first sentence of Question 7.12, printed and PDF p. 33. “Does $\\delta_k\\to 0$ (Table 6.2)?”",
+    "path": "README.md",
+    "prior_credit": "Vasilyev posed the limit question. Theorem 6.4 and Table 6.1 certify uniform descent and convergence to (1, 2) for the modification at residues 9 and 15 modulo 16. Table 6.2 and Appendix A give exact minima for k from 2 through 7 and upper and lower bounds for k from 8 through 10.",
+    "revision": "b5b8fc2e4f91565400c9201989fdf065fd70efe1",
+    "sha256": "783c2d2d15aa724cce96b67daf279adf7d1f8c42a64f84aa9f701c611d828be1"
+  },
+  "source_digest": "783c2d2d15aa724cce96b67daf279adf7d1f8c42a64f84aa9f701c611d828be1",
+  "sources": {
+    "README.md": {
+      "sha256": "783c2d2d15aa724cce96b67daf279adf7d1f8c42a64f84aa9f701c611d828be1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Topology\n\ndef VasilyevQuestion712.modulus (k : ℕ) : ℕ := 2 ^ k\n\n/-- Use the positive representative in `[1, 2^k]`, as in Definition 5.3. -/\ndef VasilyevQuestion712.positiveRepresentative (k : ℕ)\n    (r : Fin (VasilyevQuestion712.modulus k)) : ℕ :=\n  if r.val = 0 then VasilyevQuestion712.modulus k else r.val\n\n/-- The residue after one step from the positive representative. -/\ndef VasilyevQuestion712.baseSuccessor (k : ℕ)\n    (upResidues : Finset (Fin (VasilyevQuestion712.modulus k)))\n    (r : Fin (VasilyevQuestion712.modulus k)) : ℕ :=\n  let x := VasilyevQuestion712.positiveRepresentative k r\n  (if r ∈ upResidues then (3 * x + 1) / 2 else (x + 1) / 2) %\n    VasilyevQuestion712.modulus k\n\n/-- The two edges of the residue graph for each starting residue. -/\ndef VasilyevQuestion712.residueEdge (k : ℕ)\n    (upResidues : Finset (Fin (VasilyevQuestion712.modulus k)))\n    (r s : Fin (VasilyevQuestion712.modulus k)) : Prop :=\n  let m := VasilyevQuestion712.modulus k\n  let g := VasilyevQuestion712.baseSuccessor k upResidues r\n  s.val = g ∨ s.val = (g + m / 2) % m\n\n/-- Each nonempty simple directed cycle satisfies the strict inequality of Definition 5.10. -/\ndef VasilyevQuestion712.uniformlyDescending (k : ℕ)\n    (upResidues : Finset (Fin (VasilyevQuestion712.modulus k))) : Prop :=\n  ∀ (length : ℕ) (vertex : ℕ → Fin (VasilyevQuestion712.modulus k)),\n    0 < length → vertex length = vertex 0 →\n    (∀ i j : ℕ, i < length → j < length → vertex i = vertex j → i = j) →\n    (∀ i : ℕ, i < length →\n      VasilyevQuestion712.residueEdge k upResidues (vertex i) (vertex (i + 1))) →\n    let upCount := ((Finset.range length).filter fun i => vertex i ∈ upResidues).card\n    (3 : ℕ) ^ upCount < (2 : ℕ) ^ length\n\n/-- The cardinality of the symmetric difference with the odd residues. -/\ndef VasilyevQuestion712.modificationCount (k : ℕ)\n    (upResidues : Finset (Fin (VasilyevQuestion712.modulus k))) : ℕ :=\n  ((Finset.univ : Finset (Fin (VasilyevQuestion712.modulus k))).filter fun r =>\n    (r ∈ upResidues ∧ r.val % 2 ≠ 1) ∨ (r ∉ upResidues ∧ r.val % 2 = 1)).card\n\n/-- The set of feasible counts has a minimum, since the empty up-residue set is feasible. -/\nnoncomputable def VasilyevQuestion712.minimumModificationCount (k : ℕ) : ℕ :=\n  sInf { count : ℕ |\n    ∃ upResidues : Finset (Fin (VasilyevQuestion712.modulus k)),\n      VasilyevQuestion712.uniformlyDescending k upResidues ∧\n        count = VasilyevQuestion712.modificationCount k upResidues }\n\n/-- The minimum count normalized by the total number of residue classes. -/\nnoncomputable def VasilyevQuestion712.minimumModificationDensity (k : ℕ) : ℝ :=\n  (VasilyevQuestion712.minimumModificationCount k : ℝ) /\n    (VasilyevQuestion712.modulus k : ℝ)\n\n/-- The first question of Vasilyev's Question 7.12, with positive exponents indexed by `n + 1`. -/\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto (fun n : ℕ => VasilyevQuestion712.minimumModificationDensity (n + 1))\n    Filter.atTop (𝓝 (0 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "db068d4cd0922b8b39726e9f25323da20cf9ef15aba8858c4a47f250b43ff877"
+  },
+  "target_id": "proposition"
+}
