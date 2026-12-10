@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest exponent yields modulus two. The class indexed by zero includes the positive multiples of the modulus.",
+      "clause": "positive_dyadic_domain",
+      "conclusion": "The source set S_A uses an up step on exactly the classes selected by A. All periodic subsets of the positive integers at the given modulus are represented.",
+      "definitions": "The modulus is 2 ^ k. Fin of this modulus indexes all residue classes and a Finset of those indices specifies exactly their union among positive integers.",
+      "dependencies": "The modulus definition is used by the finite residue types and density denominator. The positive representative definition supplies the domain of the step evaluation.",
+      "hypotheses": "The exposed target takes k = n + 1 for natural n, so the periodic sets are taken at positive dyadic exponents as in Definition 5.3.",
+      "nonvacuity": "The empty and full residue sets both determine periodic subsets before the test for uniform descent is imposed.",
+      "quantifiers": "For each integer k at least one, A ranges over all subsets of the 2^k residue classes. Each positive integer belongs to exactly one of these classes.",
+      "scope_and_credit": "Pages 1–2 fix the domain and Definition 5.3 fixes the dyadic modulus. This clause expresses Vasilyev’s periodic family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest positive input x = 1, the up step gives 2 and the down step gives 1. The parity formula treats even representatives by integer halving.",
+      "clause": "ceiling_steps",
+      "conclusion": "The up case matches the ceiling of 3x/2 and the down case matches the ceiling of x/2. Taking the chosen value modulo the modulus produces the base successor.",
+      "definitions": "Natural division by two of 3 * x + 1 or x + 1 implements the corresponding ceiling. When the numerator before adding one is even the extra one does not change the quotient.",
+      "dependencies": "The representative function supplies x. The step definitions and membership case correspond to Definition 1.1 before reduction modulo the positive modulus.",
+      "hypotheses": "The argument is a positive representative of a residue modulo 2^k, and membership in upResidues is equivalent to membership of this representative in S_A.",
+      "nonvacuity": "Every residue is assigned one of the two steps for every A, including the empty A for which the down branch is used at every residue.",
+      "quantifiers": "For each positive integer x, the choice of step is determined by membership of its residue in A. The graph evaluates the rule on every positive representative.",
+      "scope_and_credit": "Definition 1.1 on p. 2 is the source of both single-step maps. The Lean elementary formula expresses the same two ceiling steps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints occur at residue one and residue zero, which are evaluated using representatives one and M respectively.",
+      "clause": "positive_representative",
+      "conclusion": "The returned x is the positive representative required by Definition 5.3 for evaluating the outgoing residue edges.",
+      "definitions": "The Lean function uses M for the class indexed by zero and uses r.val for every other class. In either case the returned natural number has residue r.",
+      "dependencies": "This choice follows Definition 5.3 on p. 21 and feeds both ceiling-step branches in the base successor.",
+      "hypotheses": "Since k is positive, M is an even natural number at least two, and the value of a Fin M index lies between zero and M minus one.",
+      "nonvacuity": "Every class has a representative by the two cases in the definition. The representative of zero is positive because the modulus is positive.",
+      "quantifiers": "There is a unique representative in the integer interval from one through M for each residue class r modulo the fixed M.",
+      "scope_and_credit": "The positive representative convention is due to Vasilyev’s source definition and is incorporated in the Lean graph construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the offset equals one, so the two destinations are still distinct. Reduction handles an offset image at or above the modulus.",
+      "clause": "two_residue_edges",
+      "conclusion": "The disjunction between the two equalities is precisely the directed adjacency predicate of Definition 5.3.",
+      "definitions": "The base successor g is the chosen ceiling step on the positive representative reduced modulo M. The second destination is g plus M divided by two, reduced modulo M.",
+      "dependencies": "The equivalent source description uses the two possible images of a residue class under one step. The Lean predicate depends on the base successor and the modulus.",
+      "hypotheses": "At positive exponents the modulus is even, and the vertex types enforce that the start and end residues are both indices from zero to M minus one.",
+      "nonvacuity": "For every r the base and shifted residues both exist in Fin M. The offset lies strictly between zero and the modulus.",
+      "quantifiers": "For every starting residue r, the graph admits exactly the two outgoing successors determined by its base image and the half-modulus offset.",
+      "scope_and_credit": "The edge construction is the directed residue graph in Vasilyev’s Definition 5.3, with the sum interpreted in Z/M.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A self-loop is a length-one simple cycle. The start is counted once, and the positive-length premise excludes an empty cycle.",
+      "clause": "strict_uniform_descent",
+      "conclusion": "The filtered range counts exactly the visited up residues with indices from zero up to length minus one. The inequality is 3 raised to that count strictly less than 2 raised to the length.",
+      "definitions": "The repeated endpoint is encoded by vertex length = vertex 0. Distinctness before the endpoint and the directed-edge premise express simplicity and direction.",
+      "dependencies": "Definition 5.10 and the paragraph immediately below it on p. 24 justify testing simple cycles. A general closed walk decomposes into simple cycles and the corresponding positive ratios multiply.",
+      "hypotheses": "Each admissible sequence has an edge at every index below its length and uses vertices of the same residue graph determined by the fixed A.",
+      "nonvacuity": "For the empty up-residue set the count in every tested cycle is zero, and the strict comparison holds since 2 to a positive power exceeds one.",
+      "quantifiers": "For each positive length and each vertex sequence, a closed directed prefix with pairwise distinct vertices before its endpoint must satisfy the strict inequality.",
+      "scope_and_credit": "Vasilyev’s uniform descent condition quantifies over every cycle. The formal condition mirrors the simple-cycle test given in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Residue zero is even, and the two types of change are disjoint. Identical selection and baseline at a residue contributes zero to the count.",
+      "clause": "symmetric_difference_density",
+      "conclusion": "Each residue class contributes natural density 1/M. The natural density of their disjoint changed union is the number counted by modificationCount divided by M.",
+      "definitions": "The two alternatives in the filter enumerate selected even residues and unselected odd residues. They give the cardinality of the symmetric difference with the odd residues.",
+      "dependencies": "Page 30 defines the density of the symmetric difference with the Collatz set. The periodic class counting identity yields the real quotient used for normalization.",
+      "hypotheses": "Parity is constant on a residue class because the modulus is even. The modified set and the odd baseline are both unions of those classes.",
+      "nonvacuity": "The filter counts an actual finite subset of all residues, so the count is between zero and M for every periodic candidate.",
+      "quantifiers": "At each positive k and each A, the count runs over every residue class, and the natural density uses prefixes ending at N as N tends to infinity.",
+      "scope_and_credit": "Vasilyev’s δₖ allows additions and removals. The source introduces a distinct minimum δₖ⁻ when changes are restricted to removals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum is well-defined already at the first exponent. Values at exponent zero are outside the sequence used in the proposition.",
+      "clause": "attained_minimum",
+      "conclusion": "Dividing by the same positive denominator preserves the ordering of the counts. Thus the least count realizes the minimum density δₖ defined on p. 30.",
+      "definitions": "The natural infimum is the least feasible count because the set is nonempty. The minimum density is its real-valued normalization by the fixed modulus.",
+      "dependencies": "This construction uses uniform descent and modificationCount. It implements the minimum in the paragraph beginning “For every k” near Table 6.2.",
+      "hypotheses": "Feasibility means uniform descent in the graph of the modified set. The modulus is positive and is common to all candidates at this exponent.",
+      "nonvacuity": "The empty set gives all down steps, making its count feasible at every allowed exponent. A nonempty subset of the natural numbers has an attained least element.",
+      "quantifiers": "For every positive exponent, the feasible natural counts are exactly those realized by at least one uniformly descending set of up residues.",
+      "scope_and_credit": "The p. 30 minimum is Vasilyev’s minimum across all feasible changes at fixed modulus. The finite table reports individual values or bounds for this quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index n = 0 gives exponent one. Starting at this first permitted exponent is consistent with the usual eventual interpretation of the limit.",
+      "clause": "limit_to_zero",
+      "conclusion": "The positive target asserts δₖ tends to zero. It is the yes proposition of the first sentence in Question 7.12.",
+      "definitions": "The real-valued sequence is obtained by evaluating minimumModificationDensity at n + 1. The limiting filter is the real neighborhood filter at zero.",
+      "dependencies": "The target uses the preceding definitions. The modulus-invariance argument on p. 25 and monotonicity on p. 30 also identify this limit question with whether arbitrarily small feasible densities exist.",
+      "hypotheses": "The term at each exponent is the attained minimum for uniform descent under arbitrary periodic changes at modulus 2^k.",
+      "nonvacuity": "Every term has a feasible set and an attained density. Hence the limit is a substantive statement about a defined nonnegative real sequence.",
+      "quantifiers": "Restricting k to positive integers is built into n + 1. Convergence asserts that for each positive tolerance all sufficiently large exponents have density within it of zero.",
+      "scope_and_credit": "The question is attributed to Oleg Vasilyev. The two zero-density modification subquestions on p. 33 and the comparison of the two minima on p. 30 have distinct conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "de18030a75c3b910a7197d297a1922945fd31b6e1e53406c13b4924c2c2b3a28",
+  "repository": "lean4human/L4H-20261210-133654-EC3B-VasilyevDyadicModificationDensityLimitQuestion712",
+  "reviewer_operation": "site-review-7-ILCjBcLDyUb2ltVp2EKrq1yb89exoAxSJjIyhDugI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Question 7.12 on p. 33 asks for the limit of the minimum defined in the “For every k” paragraph on p. 30. The frozen statement and Lean account for positive dyadic exponents, arbitrary periodic modifications, both ceiling steps, positive representatives, the two residue edges, the strict simple-cycle test, symmetric-difference counting, the attained normalized minimum and convergence to zero. Definitions 1.1, 5.3 and 5.10 provide the stepping and feasibility conditions, with p. 24 explicitly allowing the simple-cycle test. The subsequent sentence on p. 33 poses two separate requirements for a set of density zero. Table 6.2 and Appendix A treat finite moduli.",
+  "source_digest": "783c2d2d15aa724cce96b67daf279adf7d1f8c42a64f84aa9f701c611d828be1",
+  "target_id": "proposition"
+}

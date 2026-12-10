@@ -24,6 +24,30 @@
           "value": "一致下降约束剩余类图中的每条周期，并给出统一的迭代步数，使每个充分大的起点在该步数后小于自身。本题考察能否仅改变任意小比例的 Collatz 步进方向，就获得这种控制。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admitted exponent is one. The zero residue is represented by the modulus, cycles of length one are tested, and only the terminal repetition of the starting vertex is excluded from the count.",
+        "correspondence": {
+          "conclusion": "The real minimum modification density tends to zero as the positive exponent goes to infinity. The sequence in wishpool_target_prop uses n + 1, which enumerates exactly those exponents in order.",
+          "correspondence": "Fin (2 ^ k) indexes the residue classes. The filtered count records precisely membership disagreement with the odd classes. Each such class has natural density 1/2^k, so the real quotient of the minimum count equals the source minimum for the same fixed modulus.",
+          "definitions": "Definition 1.1 supplies the ceiling steps. Definition 5.3 fixes positive representatives and two successors modulo 2^k. Definition 5.10 gives the strict test on every cycle. The paragraph beginning “For every k” on p. 30 defines δₖ by minimum symmetric-difference density.",
+          "hypotheses": "The exponent is a positive integer. The modified set is an arbitrary union of residue classes of the given dyadic modulus, and its residue graph must satisfy uniform descent. Both odd-class removals and even-class additions are permitted.",
+          "reviewer": "site-review-7-ILCjBcLDyUb2ltVp2EKrq1yb89exoAxSJjIyhDugI",
+          "scope": "The target covers the periodic optimization limit in the first sentence of Question 7.12. The next sentence asks separately about a density-zero modification yielding convergence to (1, 2) and about a density-zero modification yielding boundedness. The equality with the removal-only minimum is a separate question on p. 30.",
+          "source_statement": "Vasilyev, arXiv:2611.20344v2, §7, printed and PDF p. 33, asks “Does δₖ → 0 (Table 6.2)?” as the first sentence of Question 7.12."
+        },
+        "dependencies": "The source correspondence uses Definitions 1.1, 5.3 and 5.10, and the minimum definition on p. 30. The target defines its residue graph and feasibility directly and imports Mathlib for finite sets, real arithmetic and filter convergence.",
+        "domains": "The step maps act on positive integers. The representatives are 1 through 2^k inclusive, the residue set is Fin (2 ^ k), the cycle lengths and counts are natural numbers, and the densities and their limit are real numbers.",
+        "evidence": {
+          "audit_sha256": "a3e18ace05c710191c0386b46c3957d335033200908f1cc7739f88c4dbe3f6e8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "de18030a75c3b910a7197d297a1922945fd31b6e1e53406c13b4924c2c2b3a28"
+        },
+        "nonvacuity": "At every admitted exponent the empty up-residue set is feasible, since each cycle then has zero up visits and positive length. Consequently the set of feasible counts has an attained natural-number minimum.",
+        "preparer": "site-publication-b5b8fc2e4f91565400c9201989fdf065fd70efe1",
+        "reviewer": "site-review-7-ILCjBcLDyUb2ltVp2EKrq1yb89exoAxSJjIyhDugI",
+        "source_sha256": "783c2d2d15aa724cce96b67daf279adf7d1f8c42a64f84aa9f701c611d828be1",
+        "target_digest": "db068d4cd0922b8b39726e9f25323da20cf9ef15aba8858c4a47f250b43ff877"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "b5b8fc2e4f91565400c9201989fdf065fd70efe1",
         "sha256": "783c2d2d15aa724cce96b67daf279adf7d1f8c42a64f84aa9f701c611d828be1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "db068d4cd0922b8b39726e9f25323da20cf9ef15aba8858c4a47f250b43ff877"
     }
   }
